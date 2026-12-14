@@ -105,7 +105,6 @@
         },
         ".*": {
           sni: "baidu.com",
-          unVerifySsl: true,
         },
       },
       "*.github.io": {
@@ -124,7 +123,6 @@
       "*.gravatar.com": {
         ".*": {
           sni: "baidu.com",
-          unVerifySsl: true,
         },
       },
       "*.windows.net": {
@@ -142,7 +140,6 @@
       "*.googleapis.com": {
         ".*": {
           sni: "www.google.cn",
-          unVerifySsl: true,
         },
       },
       "fonts.googleapis.com": {
@@ -165,20 +162,17 @@
       "^(?!.*(translate-pa).google(?:apis|usercontent)?.com).*google(?:apis|usercontent)?.com$": {
         ".*": {
           sni: "www.google.cn",
-          unVerifySsl: true,
           desc: "部分需要走其它代理的服务",
         },
       },
       "^.*(youtube.com|gstatic.com|youtube.nocookie.com|youtu.be|ggpht.com|i.ytimg.com|blogger.com|doodles.google|about.google|android.com|antigravity.google)$": {
         ".*": {
           sni: "www.google.cn",
-          unVerifySsl: true,
         },
       },
       "^.*\\.google\\.com(\\.\\w+)?$": {
         ".*": {
           sni: "www.google.cn",
-          unVerifySsl: true,
         },
       },
       "^(?<pre>.*).googlevideo.com$": {
@@ -204,7 +198,6 @@
       "^(registry-1|index)\\.docker\\.io$": {
         ".*": {
           "sni": "baidu.com",
-          unVerifySsl: true,
         },
       },
       "^(cloud|go|goto|id)\\.docker\\.com$": {
@@ -232,7 +225,6 @@
       "*.pximg.net": {
         ".*": {
           sni: "baidu.com",
-          unVerifySsl: true,
         },
       },
       "*.nikke-global.com": {
@@ -256,31 +248,26 @@
       "*.youtube.com": {
         ".*": {
           sni: "baidu.com",
-          unVerifySsl: true,
         },
       },
       "*.youtu.be": {
         ".*": {
           sni: "baidu.com",
-          unVerifySsl: true,
         },
       },
       "*.youtube-nocookie.com": {
         ".*": {
           sni: "baidu.com",
-          unVerifySsl: true,
         },
       },
       "*.ggpht.com": {
         ".*": {
           sni: "baidu.com",
-          unVerifySsl: true,
         },
       },
       "i.ytimg.com": {
         ".*": {
           sni: "baidu.com",
-          unVerifySsl: true,
         },
       },
       // jsdelivr
@@ -303,7 +290,6 @@
       "update.greasyfork.org": {
         ".*": {
           "sni": "baidu.com",
-          unVerifySsl: true,
         },
       },
       // vueJS
@@ -371,7 +357,6 @@
       "*steamcommunity.com": {
         "^(?!/discussions|/Profile|/app.*/discussions).*$": {
           sni: "baidu.com",
-          unVerifySsl: true,
           desc: "讨论区锁区,考虑不拦截丢给彩蛋",
         },
       },
@@ -391,34 +376,29 @@
       "external-content.duckduckgo.com": {
         ".*": {
           sni: "baidu.com",
-          unVerifySsl: true,
         },
       },
       "*duckduckgo.com": {
         ".*": {
           sni: "baidu.com",
-          unVerifySsl: true,
         },
       },
       //OneDrive
       "*onedrive.live.com": {
         ".*": {
           "sni": "baidu.com",
-          unVerifySsl: true,
         },
       },
       //Dropbox
       "*dropbox.com": {
         ".*": {
           sni: "baidu.com",
-          unVerifySsl: true,
         },
       },
       //f-droid
       "*f-droid.org": {
         ".*": {
           sni: "baidu.com",
-          unVerifySsl: true,
         },
       },
       "fdroid.org": {
@@ -431,7 +411,6 @@
       "*apkmirror.com": {
         ".*": {
           sni: "none",
-          unVerifySsl: true,
         },
       },
       //Claude.ai
@@ -444,7 +423,6 @@
       "*archive.org": {
         ".*": {
           "sni": "baidu.com",
-          unVerifySsl: true,
         },
       },
       // DS_DOWNLOAD配置
@@ -525,25 +503,16 @@
       "*.instagram.com": {
         ".*": {
           sni: "g.cn",
-          unVerifySsl: true,
         },
       },
       "*.cdninstagram.com": {
         ".*": {
           sni: "g.cn",
-          unVerifySsl: true,
-        },
-      },
-      "*.intercom.io": {
-        ".*": {
-          sni: "g.cn",
-          unVerifySsl: true,
         },
       },
       "*startpage.com": {
         ".*": {
           sni: "www.baidu.com",
-          unVerifySsl: true,
         },
       },
     },
