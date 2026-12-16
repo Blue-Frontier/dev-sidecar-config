@@ -7,8 +7,8 @@
     metaInfo: {
       // 元数据就放在这里了
       id: "official", // 配置id：id区分大小写，只能带有大小写字母、数字、点号与横杠，应当具有说明作用（所以不许用一串数字/乱码代替）
-      version: 202612092046, // 格式是GMT+8的开始编辑时间，固定位数为年月日+时分;一天有1440分钟，够用了；这就是个number,可以用来比较，别加引号
-        updateLog: "USTC 反代下线：ajax/ppa/openwrt/maven 改用可用镜像，elastic 规则先注释；镜像域名 gh.xxooo.cf、gh.jasonzeng.dev、raw.ihtw.moe 等无解析或超时，一并注释",
+      version: 202612161528, // 格式是GMT+8的开始编辑时间，固定位数为年月日+时分;一天有1440分钟，够用了；这就是个number,可以用来比较，别加引号
+        updateLog: "回退 1e2c5af：恢复 25 条 SNI 伪装规则（Google/YouTube 等）的 unVerifySsl 与 intercom 规则；这些规则用伪装 SNI 连接，证书不覆盖真实域名，移除豁免会导致 UNABLE_TO_VERIFY_LEAF_SIGNATURE / ERR_TLS_CERT_ALTNAME_INVALID",
       // dev-sidecar从2.0.2开始内置的配置是internal，这里是official
       // 第三方配置应使用Java风格id,即发布网站域名的倒序，但严禁使用com.example之类的烂大街id（com.example保留为示范用途）
       // 同理禁止使用com.github/com.gitee/com.gitcode/io.github等大概率托管多个配置的网站域名倒序
@@ -105,6 +105,7 @@
         },
         ".*": {
           sni: "baidu.com",
+          unVerifySsl: true,
         },
       },
       "*.github.io": {
@@ -123,6 +124,7 @@
       "*.gravatar.com": {
         ".*": {
           sni: "baidu.com",
+          unVerifySsl: true,
         },
       },
       "*.windows.net": {
@@ -140,6 +142,7 @@
       "*.googleapis.com": {
         ".*": {
           sni: "www.google.cn",
+          unVerifySsl: true,
         },
       },
       "fonts.googleapis.com": {
@@ -162,17 +165,20 @@
       "^(?!.*(translate-pa).google(?:apis|usercontent)?.com).*google(?:apis|usercontent)?.com$": {
         ".*": {
           sni: "www.google.cn",
+          unVerifySsl: true,
           desc: "部分需要走其它代理的服务",
         },
       },
       "^.*(youtube.com|gstatic.com|youtube.nocookie.com|youtu.be|ggpht.com|i.ytimg.com|blogger.com|doodles.google|about.google|android.com|antigravity.google)$": {
         ".*": {
           sni: "www.google.cn",
+          unVerifySsl: true,
         },
       },
       "^.*\\.google\\.com(\\.\\w+)?$": {
         ".*": {
           sni: "www.google.cn",
+          unVerifySsl: true,
         },
       },
       "^(?<pre>.*).googlevideo.com$": {
@@ -198,6 +204,7 @@
       "^(registry-1|index)\\.docker\\.io$": {
         ".*": {
           "sni": "baidu.com",
+          unVerifySsl: true,
         },
       },
       "^(cloud|go|goto|id)\\.docker\\.com$": {
@@ -225,6 +232,7 @@
       "*.pximg.net": {
         ".*": {
           sni: "baidu.com",
+          unVerifySsl: true,
         },
       },
       "*.nikke-global.com": {
@@ -248,26 +256,31 @@
       "*.youtube.com": {
         ".*": {
           sni: "baidu.com",
+          unVerifySsl: true,
         },
       },
       "*.youtu.be": {
         ".*": {
           sni: "baidu.com",
+          unVerifySsl: true,
         },
       },
       "*.youtube-nocookie.com": {
         ".*": {
           sni: "baidu.com",
+          unVerifySsl: true,
         },
       },
       "*.ggpht.com": {
         ".*": {
           sni: "baidu.com",
+          unVerifySsl: true,
         },
       },
       "i.ytimg.com": {
         ".*": {
           sni: "baidu.com",
+          unVerifySsl: true,
         },
       },
       // jsdelivr
@@ -290,6 +303,7 @@
       "update.greasyfork.org": {
         ".*": {
           "sni": "baidu.com",
+          unVerifySsl: true,
         },
       },
       // vueJS
@@ -357,6 +371,7 @@
       "*steamcommunity.com": {
         "^(?!/discussions|/Profile|/app.*/discussions).*$": {
           sni: "baidu.com",
+          unVerifySsl: true,
           desc: "讨论区锁区,考虑不拦截丢给彩蛋",
         },
       },
@@ -376,29 +391,34 @@
       "external-content.duckduckgo.com": {
         ".*": {
           sni: "baidu.com",
+          unVerifySsl: true,
         },
       },
       "*duckduckgo.com": {
         ".*": {
           sni: "baidu.com",
+          unVerifySsl: true,
         },
       },
       //OneDrive
       "*onedrive.live.com": {
         ".*": {
           "sni": "baidu.com",
+          unVerifySsl: true,
         },
       },
       //Dropbox
       "*dropbox.com": {
         ".*": {
           sni: "baidu.com",
+          unVerifySsl: true,
         },
       },
       //f-droid
       "*f-droid.org": {
         ".*": {
           sni: "baidu.com",
+          unVerifySsl: true,
         },
       },
       "fdroid.org": {
@@ -411,6 +431,7 @@
       "*apkmirror.com": {
         ".*": {
           sni: "none",
+          unVerifySsl: true,
         },
       },
       //Claude.ai
@@ -423,6 +444,7 @@
       "*archive.org": {
         ".*": {
           "sni": "baidu.com",
+          unVerifySsl: true,
         },
       },
       // DS_DOWNLOAD配置
@@ -503,16 +525,25 @@
       "*.instagram.com": {
         ".*": {
           sni: "g.cn",
+          unVerifySsl: true,
         },
       },
       "*.cdninstagram.com": {
         ".*": {
           sni: "g.cn",
+          unVerifySsl: true,
+        },
+      },
+      "*.intercom.io": {
+        ".*": {
+          sni: "g.cn",
+          unVerifySsl: true,
         },
       },
       "*startpage.com": {
         ".*": {
           sni: "www.baidu.com",
+          unVerifySsl: true,
         },
       },
     },
