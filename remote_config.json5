@@ -7,8 +7,8 @@
     metaInfo: {
       // 元数据就放在这里了
       id: "official", // 配置id：id区分大小写，只能带有大小写字母、数字、点号与横杠，应当具有说明作用（所以不许用一串数字/乱码代替）
-      version: 202612161528, // 格式是GMT+8的开始编辑时间，固定位数为年月日+时分;一天有1440分钟，够用了；这就是个number,可以用来比较，别加引号
-        updateLog: "回退 1e2c5af：恢复 25 条 SNI 伪装规则（Google/YouTube 等）的 unVerifySsl 与 intercom 规则；这些规则用伪装 SNI 连接，证书不覆盖真实域名，移除豁免会导致 UNABLE_TO_VERIFY_LEAF_SIGNATURE / ERR_TLS_CERT_ALTNAME_INVALID",
+      version: 202612182231, // 格式是GMT+8的开始编辑时间，固定位数为年月日+时分;一天有1440分钟，够用了；这就是个number,可以用来比较，别加引号
+        updateLog: "修复 viewscreen.githubusercontent.com（GitHub Mermaid 流程图渲染）：该域名指向 GitHub 边缘 140.82.112-114.21/22，不走 Fastly，单独配置预设 IP 与真实 SNI，避免沿用 *.githubusercontent.com 的 Fastly 预设 IP 导致 Fastly 500 / 证书不匹配",
       // dev-sidecar从2.0.2开始内置的配置是internal，这里是official
       // 第三方配置应使用Java风格id,即发布网站域名的倒序，但严禁使用com.example之类的烂大街id（com.example保留为示范用途）
       // 同理禁止使用com.github/com.gitee/com.gitcode/io.github等大概率托管多个配置的网站域名倒序
@@ -90,6 +90,18 @@
       "*.githubusercontent.com": {
         ".*": {
           sni: "baidu.com",
+          requestReplace: {
+            headers: {
+              "accept-language": "en-US,en;q=0.8",
+            },
+          },
+        },
+      },
+      // viewscreen.githubusercontent.com 解析到 GitHub 自有边缘（CNAME glb-*.github.com），不走 Fastly；
+      // 使用真实 SNI 才能匹配 *.githubusercontent.com 证书，沿用 sni: baidu.com 会导致证书不匹配。
+      "viewscreen.githubusercontent.com": {
+        ".*": {
+          sni: "viewscreen.githubusercontent.com",
           requestReplace: {
             headers: {
               "accept-language": "en-US,en;q=0.8",
@@ -581,6 +593,16 @@
         "185.199.108.133": true,
         "185.199.109.133": true,
         "185.199.110.133": true,
+      },
+      // viewscreen.githubusercontent.com 的 A 记录是 GitHub 边缘 140.82.112-114.21/22，
+      // 不能套用上面 *.githubusercontent.com 的 Fastly 预设 IP（Fastly 不认识该域名，返回 500）。
+      "viewscreen.githubusercontent.com": {
+        "140.82.112.21": true,
+        "140.82.112.22": true,
+        "140.82.113.21": true,
+        "140.82.113.22": true,
+        "140.82.114.21": true,
+        "140.82.114.22": true,
       },
       // Pixiv
       "i.pximg.net": {
